@@ -1,0 +1,18 @@
+/* COPROACTIVA — pie de página unificado (igual al del home) */
+footer.ft,.page-footer.ft{background:#2b1d14!important;padding:50px 0 24px!important;position:relative;overflow:hidden;color:#fff;border:0!important}
+footer.ft::after,.page-footer.ft::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#d5863b,#d0a207,transparent)}
+.ft .ft-wrap{max-width:1140px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.ft .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;margin-bottom:38px}
+.ft .ft-brand .logo{display:block;margin-bottom:14px;color:#fff;text-decoration:none}
+.ft .ft-brand .logo img{height:auto;width:auto;max-width:260px;display:block}
+.ft .ft-brand p{font-size:13px;color:rgba(255,255,255,.38)!important;line-height:1.75;max-width:270px;margin:0}
+.ft .ft-brand .rut{font-size:12px;color:rgba(255,255,255,.22)!important;margin-top:8px;display:block}
+.ft .ft-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)!important;margin-bottom:14px}
+.ft .ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0;padding:0}
+.ft .ft-col ul li{margin:0}
+.ft .ft-col ul li a{font-size:13px;color:rgba(255,255,255,.72)!important;transition:color .2s;font-weight:500;text-decoration:none}
+.ft .ft-col ul li a:hover{color:#e9a35e!important}
+.ft .ft-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft .ft-bot p{font-size:12px;color:rgba(255,255,255,.28)!important;margin:0}
+.ft .ft-bot span{font-size:12px;color:rgba(255,255,255,.28)!important}
+@media(max-width:860px){.ft .ft-grid{grid-template-columns:1fr;gap:32px}}

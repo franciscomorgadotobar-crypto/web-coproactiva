@@ -1,0 +1,19 @@
+# Dominio canónico: https://www.coproactiva.cl
+http://coproactiva.cl/*          https://www.coproactiva.cl/:splat 301!
+https://coproactiva.cl/*         https://www.coproactiva.cl/:splat 301!
+http://www.coproactiva.cl/*      https://www.coproactiva.cl/:splat 301!
+
+# Netlify resuelve automáticamente las carpetas con index.html.
+# No se fuerzan barras finales para evitar redirecciones hacia la misma URL.
+
+# Compatibilidad con enlaces antiguos sin extensión
+/blog-diagnosticar-antes-de-administrar      /blog-diagnosticar-antes-de-administrar.html 301!
+/blog-ley-copropiedad                        /blog-ley-copropiedad.html 301!
+/blog-registro-administradores               /blog-registro-administradores.html 301!
+/blog-morosidad-condominios                  /blog-morosidad-condominios.html 301!
+/blog-actualizar-reglamento-copropiedad      /blog-actualizar-reglamento-copropiedad.html 301!
+/blog-cuatro-afirmaciones-ley-21442          /blog-cuatro-afirmaciones-ley-21442.html 301!
+/completar                                   /completar.html 301!
+
+# Página de error propia conservando estado HTTP 404
+/*  /404.html  404
