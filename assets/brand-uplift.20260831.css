@@ -115,7 +115,8 @@ nav{box-shadow:0 1px 0 rgba(167,95,34,.10),0 10px 30px rgba(58,33,12,.05)}
 
 /* pill del hero y hero */
 .hero-pill{border-radius:999px}
-.hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(255,253,250,.75));z-index:1;pointer-events:none}
+.hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(180deg,transparent,rgba(255,253,250,.5));z-index:1;pointer-events:none}
+html[data-theme="dark"] .hero::before{background:linear-gradient(180deg,transparent,rgba(0,0,0,.5))}
 
 /* formulario */
 .fg input,.fg select,.fg textarea{border-radius:12px!important}

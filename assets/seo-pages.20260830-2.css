@@ -18,7 +18,7 @@ img{max-width:100%;height:auto}
   background:rgba(255,255,255,.96);
   backdrop-filter:blur(12px);
 }
-.page-nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.page-nav-inner{height:60px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .page-logo img{display:block;width:162px;height:35px;max-width:162px;object-fit:contain}
 .page-links{display:flex;align-items:center;gap:28px}
 .page-links a{color:#6f6f6f;font-size:13px;font-weight:600;text-decoration:none}
@@ -211,7 +211,7 @@ img{max-width:100%;height:auto}
     transition:opacity .2s ease,transform .2s ease;
   }
   .page-mobile-menu.is-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-  .page-mobile-menu-backdrop{display:none;position:fixed;left:0;right:0;top:72px;bottom:0;z-index:150;background:transparent}
+  .page-mobile-menu-backdrop{display:none;position:fixed;left:0;right:0;top:60px;bottom:0;z-index:150;background:transparent}
   .page-mobile-menu-backdrop.is-open{display:block}
   .page-mobile-menu a{display:block;padding:12px 10px;color:#5f5f5f;font-weight:750;text-decoration:none;border-radius:8px}
   .page-mobile-menu a:hover{background:rgba(213,134,59,.08)}
