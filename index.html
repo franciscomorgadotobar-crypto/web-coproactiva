@@ -744,6 +744,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <link href="assets/site-bundle.20260831.css" rel="stylesheet"/>
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link href="assets/menu.20260930.css" rel="stylesheet"/>
+<script>try{var s=JSON.parse(localStorage.getItem('coproactiva_secciones_v1')||'null');if(s&&s.secciones&&s.secciones.propiedades)document.documentElement.classList.add('seccion-propiedades');}catch(e){}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -761,7 +762,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <ul class="nav-links">
 <li><a href="#quienes-somos">Quiénes somos</a></li>
 <li><a href="#servicios">Servicios</a></li>
-<li><a href="propiedades/index.html">Propiedades</a></li>
+<li data-seccion="propiedades"><a href="propiedades/index.html">Propiedades</a></li>
 <li><a href="blog/index.html">Blog</a></li>
 <li><a href="#recursos">Recursos</a></li>
 <li><a href="#contacto">Contacto</a></li>
@@ -783,7 +784,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <div class="mob-links">
 <a href="#quienes-somos" onclick="closeMob()">Quiénes somos</a>
 <a href="#servicios" onclick="closeMob()">Servicios</a>
-<a href="propiedades/index.html" onclick="closeMob()">Propiedades</a>
+<a data-seccion="propiedades" href="propiedades/index.html" onclick="closeMob()">Propiedades</a>
 <a href="blog/index.html" onclick="closeMob()">Blog</a>
 <a href="#recursos" onclick="closeMob()">Recursos</a>
 <a href="#contacto" onclick="closeMob()">Contacto</a>
@@ -1125,7 +1126,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <ul>
 <li><a href="#quienes-somos">Quiénes somos</a></li>
 <li><a href="#servicios">Servicios</a></li>
-<li><a href="propiedades/index.html">Propiedades</a></li>
+<li data-seccion="propiedades"><a href="propiedades/index.html">Propiedades</a></li>
 <li><a href="blog/index.html">Blog</a></li>
 <li><a href="#recursos">Recursos</a></li>
 <li><a href="#contacto">Contacto</a></li>
@@ -1496,5 +1497,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<script defer src="propiedades/config.js"></script>
+<script defer src="assets/secciones.20260930.js"></script>
 </body>
 </html>

@@ -153,6 +153,28 @@
     return enlace;
   }
 
+  /* La sección se enciende y apaga desde la app (secciones.*.js). Sin esa
+   * respuesta se trata como apagada: la base tampoco entregaría propiedades. */
+  function seccionVisible() {
+    return Promise.resolve(window.COPROACTIVA_SECCIONES || {}).then(function (secciones) {
+      return Boolean(secciones && secciones.propiedades);
+    });
+  }
+
+  function mensajeSeccionApagada() {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute('content', 'noindex, follow');
+    document.title = 'Propiedades | Coproactiva';
+    return mensaje(
+      'Esta sección no está disponible por ahora',
+      'Si buscas una propiedad en arriendo o venta, escríbenos y te contamos qué tenemos.',
+      [
+        botonWhatsApp('Consultar por WhatsApp', 'Hola, quiero consultar por propiedades en arriendo o venta.', 'propiedades_apagada'),
+        el('a', { clase: 'button secondary', href: siteHref('index.html'), texto: 'Volver al inicio' })
+      ]
+    );
+  }
+
   function imagenSinFoto() {
     return el('div', { clase: 'prop-sin-foto' }, [
       el('img', { src: siteHref('assets/coproactiva-isotipo.svg'), alt: '', width: '120', height: '120' })
@@ -357,8 +379,18 @@
       grid.setAttribute('aria-busy', 'true');
       estado.appendChild(el('div', { clase: 'prop-cargando', 'aria-label': 'Cargando propiedades' },
         [el('span'), el('span'), el('span')]));
-      consultar('select=' + COLUMNAS_LISTADO + '&publicada=is.true&order=publicada_en.desc.nullslast')
+      seccionVisible()
+        .then(function (visible) {
+          if (visible) return consultar('select=' + COLUMNAS_LISTADO + '&publicada=is.true&order=publicada_en.desc.nullslast');
+          grid.removeAttribute('aria-busy');
+          vaciar(estado);
+          const pestanasBarra = document.querySelector('.prop-tabs');
+          if (pestanasBarra) pestanasBarra.hidden = true;
+          estado.appendChild(mensajeSeccionApagada());
+          return null;
+        })
         .then(function (datos) {
+          if (datos === null) return;
           propiedades = Array.isArray(datos) ? datos : [];
           grid.removeAttribute('aria-busy');
           contar();
@@ -578,8 +610,17 @@
       noDisponible();
       return;
     }
-    consultar('select=' + COLUMNAS_FICHA + '&publicada=is.true&codigo=eq.' + encodeURIComponent(codigo) + '&limit=1')
+    seccionVisible()
+      .then(function (visible) {
+        if (visible) return consultar('select=' + COLUMNAS_FICHA + '&publicada=is.true&codigo=eq.' + encodeURIComponent(codigo) + '&limit=1');
+        vaciar(raiz);
+        raiz.removeAttribute('aria-busy');
+        raiz.className = 'page-wrap prop-ficha-vacia';
+        raiz.appendChild(mensajeSeccionApagada());
+        return null;
+      })
       .then(function (datos) {
+        if (datos === null) return;
         if (Array.isArray(datos) && datos.length) dibujar(datos[0]);
         else noDisponible();
       })

@@ -25,3 +25,22 @@ propietario, su contacto y la dirección exacta no salen de la app.
 `_headers` permite en la CSP (`connect-src` e `img-src`) el dominio del
 proyecto de Supabase. Si el proyecto cambia, hay que cambiarlo ahí y en
 `config.js`.
+
+### Mostrar u ocultar la sección
+
+Administración la enciende y apaga desde la app (Propiedades → "Mostrar en el
+sitio" / "Ocultar del sitio"); queda en la tabla `secciones_sitio`. Parte
+apagada.
+
+- Los enlaces a la sección llevan `data-seccion="propiedades"` y quedan
+  ocultos (`assets/menu.*.css`) hasta que `<html>` tenga la clase
+  `seccion-propiedades`.
+- `assets/secciones.*.js` (en todas las páginas, después de `config.js`)
+  consulta el estado y pone o quita esa clase. El último estado se guarda en
+  el navegador y un script en línea en `<head>` lo aplica antes de pintar, para
+  que el enlace no aparezca de golpe. Se reutiliza un minuto; las páginas de la
+  sección siempre confirman.
+- Apagada, `/propiedades/` y las fichas muestran "no disponible" y la base
+  tampoco entrega propiedades a la clave pública.
+- Un enlace nuevo a la sección debe llevar `data-seccion="propiedades"`, y una
+  página nueva, el script en línea de `<head>` y los dos scripts del final.

@@ -1,3 +1,7 @@
+/* Secciones que se encienden desde la app (secciones.*.js): sus enlaces no se
+   muestran hasta que <html> tenga la clase de la sección. */
+html:not(.seccion-propiedades) [data-seccion="propiedades"]{display:none!important}
+
 /* Menú principal con seis entradas (se sumó "Propiedades").
    El menú va centrado con posición absoluta, así que su ancho disponible es
    la mitad de la franja: entre 901 y 1180 px las etiquetas se partían en dos

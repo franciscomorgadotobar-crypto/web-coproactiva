@@ -19,7 +19,7 @@
 .prop-resultados{margin:0 0 16px;color:#6f6f6f;font-size:14px}
 /* Un display propio anula el atributo hidden: sin esto la barra de filtros
    aparecía aunque el script la ocultara. */
-.prop-filtros[hidden],.prop-resultados[hidden],.prop-tab-num[hidden]{display:none}
+.prop-filtros[hidden],.prop-resultados[hidden],.prop-tab-num[hidden],.prop-tabs[hidden]{display:none}
 
 /* ── Estados de carga ───────────────────────────────────── */
 .prop-mensaje{max-width:640px;margin:10px auto 0;padding:34px 28px;border:1px dashed rgba(213,134,59,.35);border-radius:14px;background:#fffaf4;text-align:center}
