@@ -521,7 +521,9 @@
       fijarMeta('meta[property="og:title"]', 'content', titulo);
       fijarMeta('meta[property="og:description"]', 'content', descripcion);
       fijarMeta('meta[property="og:url"]', 'content', urlFicha(p.codigo));
-      fijarMeta('link[rel="canonical"]', 'href', urlFicha(p.codigo));
+      if (!document.querySelector('link[rel="canonical"]')) {
+        document.head.appendChild(el('link', { rel: 'canonical', href: urlFicha(p.codigo) }));
+      }
       if (p.fotos && p.fotos[0]) fijarMeta('meta[property="og:image"]', 'content', urlFoto(p.fotos[0].ruta));
       if (migaOperacion) {
         migaOperacion.textContent = op.plural;
