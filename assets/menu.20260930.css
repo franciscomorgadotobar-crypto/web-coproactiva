@@ -1,0 +1,17 @@
+/* Menú principal con seis entradas (se sumó "Propiedades").
+   El menú va centrado con posición absoluta, así que su ancho disponible es
+   la mitad de la franja: entre 901 y 1180 px las etiquetas se partían en dos
+   líneas ("Quiénes / somos"). Se mantienen en una línea y el espacio entre
+   entradas se acorta solo en ese tramo. */
+.nav-links a,.page-links a{white-space:nowrap}
+@media(min-width:961px){.nav-in>.nav-links{width:max-content}}
+@media(min-width:901px){.page-nav-inner>.page-links{width:max-content}}
+@media(min-width:901px) and (max-width:1180px){
+  .nav-in>.nav-links,.page-nav-inner>.page-links{gap:18px}
+}
+/* Justo sobre el punto de quiebre del menú móvil, el botón de WhatsApp de la
+   derecha deja aún menos espacio. */
+@media(min-width:901px) and (max-width:1000px){
+  .nav-in>.nav-links,.page-nav-inner>.page-links{gap:10px}
+  .nav-in>.nav-links a,.page-nav-inner>.page-links a{font-size:12px}
+}
