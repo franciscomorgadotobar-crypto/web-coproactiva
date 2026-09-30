@@ -9,5 +9,5 @@
  * un cambio acá tiene que verse en la próxima visita. */
 window.COPROACTIVA_PROPIEDADES = {
   url: 'https://vnjqzpbtcccpnxngoqfx.supabase.co',
-  clave: ''
+  clave: 'sb_publishable_koTIX5k9mhR7Q8mBoDvzPA_-N-PT5ZN'
 };
