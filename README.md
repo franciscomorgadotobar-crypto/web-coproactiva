@@ -33,8 +33,10 @@ sitio" / "Ocultar del sitio"); queda en la tabla `secciones_sitio`. Parte
 apagada.
 
 - Los enlaces a la sección llevan `data-seccion="propiedades"` y quedan
-  ocultos (`assets/menu.*.css`) hasta que `<html>` tenga la clase
-  `seccion-propiedades`.
+  ocultos hasta que `<html>` tenga la clase `seccion-propiedades`. Esa regla
+  y las del ancho del menú van en línea en el `<head>` de cada página
+  (`<style id="menu-secciones">`): como archivo aparte eran una solicitud
+  más que bloqueaba el renderizado.
 - `assets/secciones.*.js` (en todas las páginas, después de `config.js`)
   consulta el estado y pone o quita esa clase. El último estado se guarda en
   el navegador y un script en línea en `<head>` lo aplica antes de pintar, para
@@ -43,4 +45,5 @@ apagada.
 - Apagada, `/propiedades/` y las fichas muestran "no disponible" y la base
   tampoco entrega propiedades a la clave pública.
 - Un enlace nuevo a la sección debe llevar `data-seccion="propiedades"`, y una
-  página nueva, el script en línea de `<head>` y los dos scripts del final.
+  página nueva, el estilo y el script en línea de `<head>` y los dos scripts
+  del final. Si cambian las reglas del menú, se cambian en todas las páginas.
