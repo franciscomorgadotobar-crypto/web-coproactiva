@@ -87,7 +87,7 @@
       <dl id="estado-datos"></dl>
     </section>
 
-    <p class="nota">Esta página no guarda ni envía datos a ningún servidor de Coproactiva. Al terminar, la sincronización de contactos e historial se debe hacer dentro de las 24 horas siguientes.</p>
+    <p class="nota">Esta página no guarda ni envía datos a ningún servidor de Coproactiva. Al terminar, la sincronización del historial de chats se debe hacer dentro de las 24 horas siguientes (los contactos no se sincronizan).</p>
   </main>
 
   <script>
@@ -126,7 +126,7 @@
         var info = data.data || {};
         if (data.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING' || data.event === 'FINISH' || data.event === 'FINISH_ONLY_WABA') {
           mostrar('ok', 'Número conectado',
-            'La conexión terminó (' + data.event + '). Avisa ahora para activar la sincronización de contactos e historial; hay 24 horas para hacerlo.',
+            'La conexión terminó (' + data.event + '). Avisa ahora para activar la sincronización del historial; hay 24 horas para hacerlo.',
             { 'Evento': data.event, 'WABA ID': info.waba_id, 'Phone number ID': info.phone_number_id, 'Business ID': info.business_id });
         } else if (data.event === 'CANCEL') {
           mostrar('error', 'Proceso cancelado', 'El flujo se cerró antes de terminar. Puedes intentarlo de nuevo.',
