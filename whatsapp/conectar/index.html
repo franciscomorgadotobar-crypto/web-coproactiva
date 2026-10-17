@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conectar WhatsApp Business | Coproactiva</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" sizes="any" href="../../assets/favicon.ico">
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("../../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Source Sans 3"; src: url("../../assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    :root {
+      --naranjo: #d5863b;
+      --naranjo-oscuro: #a75f22;
+      --tinta: #2f2f2f;
+      --suave: #5f5a55;
+      --crema: #fffaf4;
+      --borde: #eadfd2;
+      --ok: #1f7a4d;
+      --error: #b3261e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--tinta);
+      font: 17px/1.55 "Source Sans 3", system-ui, sans-serif;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 40px 16px 64px; }
+    .marca { display: block; width: 180px; height: auto; margin-bottom: 28px; }
+    h1 { font: 700 1.6rem/1.25 "Montserrat", system-ui, sans-serif; margin: 0 0 8px; }
+    .bajada { color: var(--suave); margin: 0 0 28px; }
+    ol { padding-left: 1.2em; margin: 0 0 28px; }
+    li { margin-bottom: 10px; }
+    .numero { font-weight: 700; white-space: nowrap; }
+    button {
+      font: 600 1rem "Montserrat", system-ui, sans-serif;
+      background: var(--naranjo-oscuro);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 22px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: #8f511c; }
+    button:disabled { background: #c9b7a6; cursor: wait; }
+    .estado {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      display: none;
+    }
+    .estado.visible { display: block; }
+    .estado.ok { border-color: var(--ok); }
+    .estado.error { border-color: var(--error); }
+    .estado h2 { font: 700 1.05rem "Montserrat", system-ui, sans-serif; margin: 0 0 8px; }
+    .estado.ok h2 { color: var(--ok); }
+    .estado.error h2 { color: var(--error); }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 12px 0 0; font-size: 0.95rem; }
+    dt { color: var(--suave); }
+    dd { margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .nota { font-size: 0.9rem; color: var(--suave); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="marca" src="../../assets/coproactiva-imagologo-horizontal.svg" alt="Coproactiva" width="180" height="40">
+    <h1>Conectar WhatsApp Business a la plataforma</h1>
+    <p class="bajada">Uso interno de Coproactiva. Conecta el número <span class="numero">+56 9 3564 7135</span> en modo coexistencia: la app WhatsApp Business del teléfono sigue funcionando y los mensajes también llegan a la plataforma de gestión.</p>
+
+    <ol>
+      <li>Ten a mano el teléfono con la app <strong>WhatsApp Business</strong> abierta y actualizada.</li>
+      <li>Toca el botón e inicia sesión con la cuenta de Facebook que administra el portafolio de Coproactiva.</li>
+      <li>Elige <strong>conectar una cuenta existente de la app WhatsApp Business</strong> e ingresa el número.</li>
+      <li>Confirma en la app del teléfono cuando WhatsApp lo pida y acepta compartir el historial de chats.</li>
+    </ol>
+
+    <button id="conectar" type="button" disabled>Cargando…</button>
+
+    <section id="estado" class="estado" aria-live="polite">
+      <h2 id="estado-titulo"></h2>
+      <p id="estado-texto"></p>
+      <dl id="estado-datos"></dl>
+    </section>
+
+    <p class="nota">Esta página no guarda ni envía datos a ningún servidor de Coproactiva. Al terminar, la sincronización de contactos e historial se debe hacer dentro de las 24 horas siguientes.</p>
+  </main>
+
+  <script>
+    (function () {
+      var APP_ID = '4367324040066456';
+      var CONFIG_ID = '1083563997810174';
+      var GRAPH_VERSION = 'v26.0';
+
+      var boton = document.getElementById('conectar');
+      var caja = document.getElementById('estado');
+      var titulo = document.getElementById('estado-titulo');
+      var texto = document.getElementById('estado-texto');
+      var datos = document.getElementById('estado-datos');
+
+      function mostrar(tipo, encabezado, mensaje, campos) {
+        caja.className = 'estado visible ' + tipo;
+        titulo.textContent = encabezado;
+        texto.textContent = mensaje;
+        datos.textContent = '';
+        Object.keys(campos || {}).forEach(function (clave) {
+          if (campos[clave] === undefined || campos[clave] === null || campos[clave] === '') return;
+          var dt = document.createElement('dt');
+          var dd = document.createElement('dd');
+          dt.textContent = clave;
+          dd.textContent = String(campos[clave]);
+          datos.appendChild(dt);
+          datos.appendChild(dd);
+        });
+      }
+
+      window.addEventListener('message', function (event) {
+        if (!/(^|\.)facebook\.com$/.test(new URL(event.origin).hostname)) return;
+        var data;
+        try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch (e) { return; }
+        if (!data || data.type !== 'WA_EMBEDDED_SIGNUP') return;
+        var info = data.data || {};
+        if (data.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING' || data.event === 'FINISH' || data.event === 'FINISH_ONLY_WABA') {
+          mostrar('ok', 'Número conectado',
+            'La conexión terminó (' + data.event + '). Avisa ahora para activar la sincronización de contactos e historial; hay 24 horas para hacerlo.',
+            { 'Evento': data.event, 'WABA ID': info.waba_id, 'Phone number ID': info.phone_number_id, 'Business ID': info.business_id });
+        } else if (data.event === 'CANCEL') {
+          mostrar('error', 'Proceso cancelado', 'El flujo se cerró antes de terminar. Puedes intentarlo de nuevo.',
+            { 'Paso': info.current_step, 'Error': info.error_message, 'Código': info.error_code, 'Sesión': info.session_id });
+        } else if (data.event === 'ERROR') {
+          mostrar('error', 'Error de Meta', info.error_message || 'Meta devolvió un error.',
+            { 'Código': info.error_code, 'Sesión': info.session_id });
+        }
+      });
+
+      window.fbAsyncInit = function () {
+        FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: false, version: GRAPH_VERSION });
+        boton.disabled = false;
+        boton.textContent = 'Conectar WhatsApp Business';
+      };
+
+      boton.addEventListener('click', function () {
+        boton.disabled = true;
+        boton.textContent = 'Conexión en curso…';
+        FB.login(function (response) {
+          boton.disabled = false;
+          boton.textContent = 'Conectar WhatsApp Business';
+          if (!response.authResponse && !caja.classList.contains('visible')) {
+            mostrar('error', 'Sin autorización', 'No se completó el inicio de sesión con Facebook.', {});
+          }
+          // El código de intercambio no se usa: la plataforma opera con el token del usuario del sistema.
+        }, {
+          config_id: CONFIG_ID,
+          response_type: 'code',
+          override_default_response_type: true,
+          extras: {
+            setup: {},
+            featureType: 'whatsapp_business_app_onboarding',
+            sessionInfoVersion: '3'
+          }
+        });
+      });
+    })();
+  </script>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js"></script>
+</body>
+</html>
