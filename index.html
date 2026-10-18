@@ -689,13 +689,16 @@ html:not([data-theme="dark"]) .hero .btn-o{
   border-color:rgba(255,255,255,.72) !important;
 }
 
-/* Pie del hero en móvil: el degradado blanco medía 120 px al 75 % y tapaba el
-   borde inferior de la foto. Acá queda en 40 px al 35 %.
+/* Pie del hero en móvil. Bajo los botones había 132 px de foto vacía (60 px de
+   padding de la sección + 72 del contenido) y encima un degradado blanco de
+   120 px: juntos se veían como una sombra enorme. Ahora quedan 72 px bajo los
+   botones y el degradado mide 40 px, más suave.
    Va en el HTML y no en site-bundle porque /assets/* se cachea un año
    (immutable): un teléfono que ya bajó el archivo no ve lo que se le cambie,
    y el HTML se revalida en cada visita. La especificidad le gana a la regla
    del archivo, sea cual sea la versión que tenga guardada. */
 @media(max-width:700px){
+  .hero{padding-bottom:0}
   html:not([data-theme="dark"]) .hero::before{
     height:40px;
     background:linear-gradient(180deg,transparent,rgba(255,253,250,.35));
