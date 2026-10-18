@@ -3,7 +3,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=()
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://coproactiva-worker-nuevo.osmarmeza-adm7.workers.dev https://graph.facebook.com https://*.facebook.com; frame-src https://www.googletagmanager.com https://*.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://vnjqzpbtcccpnxngoqfx.supabase.co; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://coproactiva-worker-nuevo.osmarmeza-adm7.workers.dev https://graph.facebook.com https://*.facebook.com https://vnjqzpbtcccpnxngoqfx.supabase.co; frame-src https://www.googletagmanager.com https://*.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Página interna para conectar WhatsApp Business (registro integrado de Meta). No se indexa.
 /whatsapp/*
@@ -34,6 +34,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /servicios/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Incluye propiedades/config.js: la clave pública tiene que poder cambiarse
+# sin esperar a que venza una caché larga.
+/propiedades/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /*.html

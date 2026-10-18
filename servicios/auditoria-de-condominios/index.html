@@ -44,6 +44,8 @@
 <link href="../../assets/footer-unified.20260831.css" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../../assets/fonts/montserrat-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../assets/fonts/source-sans-3-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<style id="menu-secciones">html:not(.seccion-propiedades) [data-seccion="propiedades"]{display:none!important}.nav-links a,.page-links a{white-space:nowrap}@media(min-width:961px){.nav-in>.nav-links{width:max-content}}@media(min-width:901px){.page-nav-inner>.page-links{width:max-content}}@media(min-width:901px) and (max-width:1180px){.nav-in>.nav-links,.page-nav-inner>.page-links{gap:18px}}@media(min-width:901px) and (max-width:1000px){.nav-in>.nav-links,.page-nav-inner>.page-links{gap:10px}.nav-in>.nav-links a,.page-nav-inner>.page-links a{font-size:12px}}</style>
+<script>try{var s=JSON.parse(localStorage.getItem('coproactiva_secciones_v1')||'null');if(s&&s.secciones&&s.secciones.propiedades)document.documentElement.classList.add('seccion-propiedades');}catch(e){}</script>
 </head>
 <body>
   <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-MB2RCFR5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -68,7 +70,7 @@
       </div>
     </div>
   </nav>
-  <div class="page-mobile-menu" data-mobile-menu><a href="../administracion-de-condominios/index.html">Administración</a><a href="index.html">Auditoría</a><a href="../primera-administracion/index.html">Primera administración</a><a href="../../blog/index.html">Blog</a><a href="../../diagnostico-condominio/index.html">Solicitar diagnóstico</a><button class="theme-toggle" id="themeToggleMob" type="button" aria-label="Cambiar modo noche">☾</button></div>
+  <div class="page-mobile-menu" data-mobile-menu><a href="../administracion-de-condominios/index.html">Administración</a><a href="index.html">Auditoría</a><a href="../primera-administracion/index.html">Primera administración</a><a data-seccion="propiedades" href="../../propiedades/index.html">Propiedades</a><a href="../../blog/index.html">Blog</a><a href="../../diagnostico-condominio/index.html">Solicitar diagnóstico</a><button class="theme-toggle" id="themeToggleMob" type="button" aria-label="Cambiar modo noche">☾</button></div>
 
   <main id="contenido">
     <nav class="page-wrap crumbs" aria-label="Migas de pan"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="../../index.html#servicios">Servicios</a></li><li>Auditoría de condominios</li></ol></nav>
@@ -164,6 +166,7 @@
 <ul>
 <li><a href="../../index.html#quienes-somos">Quiénes somos</a></li>
 <li><a href="../../index.html#servicios">Servicios</a></li>
+<li data-seccion="propiedades"><a href="../../propiedades/index.html">Propiedades</a></li>
 <li><a href="../../blog/index.html">Blog</a></li>
 <li><a href="../../index.html#recursos">Recursos</a></li>
 <li><a href="../../index.html#contacto">Contacto</a></li>
@@ -192,5 +195,7 @@
 </footer>
   <script defer src="../../assets/site-common.20260831.js"></script>
   
+<script defer src="../../propiedades/config.js"></script>
+<script defer src="../../assets/secciones.20260930.js"></script>
 </body>
 </html>

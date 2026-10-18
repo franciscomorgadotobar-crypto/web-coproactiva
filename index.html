@@ -689,6 +689,22 @@ html:not([data-theme="dark"]) .hero .btn-o{
   border-color:rgba(255,255,255,.72) !important;
 }
 
+/* Pie del hero en móvil. Bajo los botones había 132 px de foto vacía (60 px de
+   padding de la sección + 72 del contenido) y encima un degradado blanco de
+   120 px: juntos se veían como una sombra enorme. Ahora quedan 72 px bajo los
+   botones y el degradado mide 40 px, más suave.
+   Va en el HTML y no en site-bundle porque /assets/* se cachea un año
+   (immutable): un teléfono que ya bajó el archivo no ve lo que se le cambie,
+   y el HTML se revalida en cada visita. La especificidad le gana a la regla
+   del archivo, sea cual sea la versión que tenga guardada. */
+@media(max-width:700px){
+  .hero{padding-bottom:0}
+  html:not([data-theme="dark"]) .hero::before{
+    height:40px;
+    background:linear-gradient(180deg,transparent,rgba(255,253,250,.35));
+  }
+}
+
 
 
 /* Correcciones SEO/UX/performance */
@@ -743,6 +759,8 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 </style>
 <link href="assets/site-bundle.20260831.css" rel="stylesheet"/>
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<style id="menu-secciones">html:not(.seccion-propiedades) [data-seccion="propiedades"]{display:none!important}.nav-links a,.page-links a{white-space:nowrap}@media(min-width:961px){.nav-in>.nav-links{width:max-content}}@media(min-width:901px){.page-nav-inner>.page-links{width:max-content}}@media(min-width:901px) and (max-width:1180px){.nav-in>.nav-links,.page-nav-inner>.page-links{gap:18px}}@media(min-width:901px) and (max-width:1000px){.nav-in>.nav-links,.page-nav-inner>.page-links{gap:10px}.nav-in>.nav-links a,.page-nav-inner>.page-links a{font-size:12px}}</style>
+<script>try{var s=JSON.parse(localStorage.getItem('coproactiva_secciones_v1')||'null');if(s&&s.secciones&&s.secciones.propiedades)document.documentElement.classList.add('seccion-propiedades');}catch(e){}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -760,6 +778,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <ul class="nav-links">
 <li><a href="#quienes-somos">Quiénes somos</a></li>
 <li><a href="#servicios">Servicios</a></li>
+<li data-seccion="propiedades"><a href="propiedades/index.html">Propiedades</a></li>
 <li><a href="blog/index.html">Blog</a></li>
 <li><a href="#recursos">Recursos</a></li>
 <li><a href="#contacto">Contacto</a></li>
@@ -781,6 +800,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <div class="mob-links">
 <a href="#quienes-somos" onclick="closeMob()">Quiénes somos</a>
 <a href="#servicios" onclick="closeMob()">Servicios</a>
+<a data-seccion="propiedades" href="propiedades/index.html" onclick="closeMob()">Propiedades</a>
 <a href="blog/index.html" onclick="closeMob()">Blog</a>
 <a href="#recursos" onclick="closeMob()">Recursos</a>
 <a href="#contacto" onclick="closeMob()">Contacto</a>
@@ -811,7 +831,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <div class="wrap">
 <div class="about-grid">
 <div class="about-img">
-<img alt="Coproactiva administración de comunidades" decoding="async" height="596" loading="lazy" src="assets/valores-coproactiva-administracion-condominios.webp" width="900"/>
+<img alt="Coproactiva administración de comunidades" decoding="async" height="596" loading="lazy" src="assets/valores-coproactiva-administracion-condominios.webp" srcset="assets/valores-coproactiva-administracion-condominios-640.webp 640w, assets/valores-coproactiva-administracion-condominios.webp 900w" sizes="(max-width: 960px) max(634px, calc(100vw - 40px)), 634px" width="900"/>
 </div>
 <div class="about-text">
 <div class="s-tag">Quiénes somos</div>
@@ -1122,6 +1142,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <ul>
 <li><a href="#quienes-somos">Quiénes somos</a></li>
 <li><a href="#servicios">Servicios</a></li>
+<li data-seccion="propiedades"><a href="propiedades/index.html">Propiedades</a></li>
 <li><a href="blog/index.html">Blog</a></li>
 <li><a href="#recursos">Recursos</a></li>
 <li><a href="#contacto">Contacto</a></li>
@@ -1492,5 +1513,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+<script defer src="propiedades/config.js"></script>
+<script defer src="assets/secciones.20260930.js"></script>
 </body>
 </html>
