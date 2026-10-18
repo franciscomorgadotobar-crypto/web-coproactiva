@@ -689,6 +689,19 @@ html:not([data-theme="dark"]) .hero .btn-o{
   border-color:rgba(255,255,255,.72) !important;
 }
 
+/* Pie del hero en móvil: el degradado blanco medía 120 px al 75 % y tapaba el
+   borde inferior de la foto. Acá queda en 40 px al 35 %.
+   Va en el HTML y no en site-bundle porque /assets/* se cachea un año
+   (immutable): un teléfono que ya bajó el archivo no ve lo que se le cambie,
+   y el HTML se revalida en cada visita. La especificidad le gana a la regla
+   del archivo, sea cual sea la versión que tenga guardada. */
+@media(max-width:700px){
+  html:not([data-theme="dark"]) .hero::before{
+    height:40px;
+    background:linear-gradient(180deg,transparent,rgba(255,253,250,.35));
+  }
+}
+
 
 
 /* Correcciones SEO/UX/performance */
