@@ -309,7 +309,7 @@
         const hayOtra = propiedades.some(function (p) { return p.operacion === otra; });
         estado.appendChild(mensaje(
           'Por ahora no hay propiedades ' + OPERACION[operacion].frase,
-          'Escríbenos y te avisamos cuando publiquemos una que te sirva.',
+          'No hay propiedades publicadas con estos filtros.',
           [
             botonWhatsApp('Consultar por WhatsApp',
               'Hola, busco una propiedad ' + OPERACION[operacion].frase + '. ¿Me pueden avisar cuando tengan una disponible?',
@@ -430,7 +430,7 @@
       'aria-label': 'Fotos de la propiedad. Usa las flechas para recorrerlas.'
     }, fotos.map(function (f, i) {
       return el('figure', {}, [el('img', {
-        src: urlFoto(f.ruta), alt: p.titulo + ' — foto ' + (i + 1) + ' de ' + fotos.length,
+        src: urlFoto(f.ruta), alt: p.titulo + ' · foto ' + (i + 1) + ' de ' + fotos.length,
         loading: i === 0 ? 'eager' : 'lazy', decoding: 'async',
         width: f.ancho ? String(f.ancho) : null, height: f.alto ? String(f.alto) : null
       })]);
@@ -509,7 +509,7 @@
   function compartir(p, aviso) {
     const url = urlFicha(p.codigo);
     if (navigator.share) {
-      navigator.share({ title: p.titulo, text: p.titulo + ' — ' + precio(p), url: url }).catch(function () {});
+      navigator.share({ title: p.titulo, text: p.titulo + ' · ' + precio(p), url: url }).catch(function () {});
       return;
     }
     const listo = function () { aviso.textContent = 'Enlace copiado.'; };
