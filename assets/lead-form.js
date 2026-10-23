@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const DEFAULT_ENDPOINT = 'https://coproactiva-worker-nuevo.osmarmeza-adm7.workers.dev/webhook/contacto';
+  const DEFAULT_ENDPOINT = 'https://vnjqzpbtcccpnxngoqfx.supabase.co/functions/v1/contacto-web-crm';
 
   function emailValido(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
@@ -89,6 +89,8 @@
           servicio: servicio,
           mensaje: mensaje,
           website: website,
+          privacy: Boolean(privacy?.checked),
+          form_id: form.id || form.dataset.formId || 'contact_form',
           utm_source: params.get('utm_source') || '',
           utm_medium: params.get('utm_medium') || '',
           utm_campaign: params.get('utm_campaign') || ''
