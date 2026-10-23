@@ -90,7 +90,7 @@
           mensaje: mensaje,
           website: website,
           privacy: Boolean(privacy?.checked),
-          form_id: form.id || form.dataset.formId || 'contact_form',
+          form_id: form.dataset.formId || form.id || 'contact_form',
           utm_source: params.get('utm_source') || '',
           utm_medium: params.get('utm_medium') || '',
           utm_campaign: params.get('utm_campaign') || ''
@@ -119,7 +119,7 @@
           showMessage(form, 'Recibimos tu mensaje. Una persona de Coproactiva te contactará en horario hábil.', false);
           if (typeof window.coproactivaTrackLead === 'function') {
             window.coproactivaTrackLead({
-              form_id: form.id || form.dataset.formId || 'contact_form',
+              form_id: form.dataset.formId || form.id || 'contact_form',
               lead_method: 'form',
               service_interest: servicio || 'sin_especificar'
             });
