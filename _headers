@@ -10,6 +10,12 @@
   Cache-Control: no-store, max-age=0
   X-Robots-Tag: noindex, nofollow, noarchive
 
+# Página de formulario para compartir por WhatsApp. No se indexa y siempre se
+# revalida, para que un cambio de texto llegue también a quien ya abrió el link.
+/formulario/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
