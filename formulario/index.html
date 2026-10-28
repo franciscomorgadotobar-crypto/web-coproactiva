@@ -153,25 +153,27 @@ html[data-theme="dark"] .sinjs{background:#2a2118;color:#f1eee9}
 
 <script>
 (function () {
-  // Esta página se comparte por WhatsApp: si el link no trae origen, se marca
-  // así para que el Pipeline lo muestre ("web_coproactiva_cl:whatsapp").
-  // Para otra campaña, el link puede traer ?utm_campaign=...; si trae su propio
-  // utm_source (por ejemplo "correo"), se respeta.
-  try {
-    var p = new URLSearchParams(window.location.search);
-    if (!p.get('utm_source')) {
-      p.set('utm_source', 'whatsapp');
-      if (!p.get('utm_medium')) p.set('utm_medium', 'mensaje');
-      window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash);
-    }
-  } catch (e) { /* sin origen explícito: el formulario igual se envía */ }
-
-  // Sin conexión, fetch falla con un texto técnico del navegador ("Failed to
-  // fetch") y lead-form.js lo muestra tal cual. Acá se cambia por un aviso
-  // claro; los errores del servidor (4xx y 5xx) no pasan por esto.
+  // assets/lead-form.js arma el envío con los utm_* que trae la dirección y lo
+  // manda con fetch. Esta página no hace otra solicitud, así que el envío se
+  // completa acá y la dirección que se ve en el navegador no se toca:
+  //  - Se comparte por WhatsApp: si el link no trae utm_source, el envío sale
+  //    marcado "whatsapp" (utm_medium "mensaje") y el Pipeline lo muestra como
+  //    "web_coproactiva_cl:whatsapp". Un utm_source propio (por ejemplo
+  //    ?utm_source=correo) o un ?utm_campaign=... se respetan.
+  //  - Sin conexión, fetch falla con un texto técnico del navegador ("Failed to
+  //    fetch") y lead-form.js lo muestra tal cual; se cambia por un aviso claro.
+  //    Los errores del servidor (4xx y 5xx) no pasan por esto.
   var fetchOriginal = window.fetch;
-  window.fetch = function () {
-    return fetchOriginal.apply(this, arguments).catch(function () {
+  window.fetch = function (url, init) {
+    try {
+      var datos = init && typeof init.body === 'string' ? JSON.parse(init.body) : null;
+      if (datos && datos.form_id === 'formulario_whatsapp' && !datos.utm_source) {
+        datos.utm_source = 'whatsapp';
+        if (!datos.utm_medium) datos.utm_medium = 'mensaje';
+        init = Object.assign({}, init, { body: JSON.stringify(datos) });
+      }
+    } catch (e) { /* un cuerpo que no es el de este formulario se envía tal cual */ }
+    return fetchOriginal.call(window, url, init).catch(function () {
       throw new Error('No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.');
     });
   };

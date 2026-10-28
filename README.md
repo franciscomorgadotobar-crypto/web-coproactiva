@@ -65,10 +65,11 @@ Al pegar el link en un chat, WhatsApp arma la vista previa con las etiquetas
   Pipeline de Gestión diaria y manda los correos. Se reconoce porque el
   prospecto queda con `Formulario: formulario_whatsapp` en las observaciones y
   la fuente `web_coproactiva_cl:whatsapp`.
-- **Origen.** Si el link no trae `utm_source`, la página lo marca como
-  `whatsapp` (y `utm_medium=mensaje`). Para distinguir una campaña, se agrega
-  al link: `/formulario/?utm_campaign=primera_visita`. Si trae su propio
-  `utm_source` (por ejemplo `?utm_source=correo`), se respeta.
+- **Origen.** Si el link no trae `utm_source`, el envío sale marcado como
+  `whatsapp` (y `utm_medium=mensaje`); la dirección que se ve en el navegador
+  no cambia. Para distinguir una campaña, se agrega al link:
+  `/formulario/?utm_campaign=primera_visita`. Si trae su propio `utm_source`
+  (por ejemplo `?utm_source=correo`), se respeta.
 - **No se indexa** (`noindex` y fuera del sitemap) ni carga Google Analytics ni
   el aviso de cookies: las visitas no se miden, cada envío queda en el Pipeline.
 - Los campos son los del formulario de `diagnostico-condominio/`. Si cambian los
