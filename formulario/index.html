@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitud de contacto | Coproactiva</title>
+<meta name="description" content="Completa tus datos y una persona de Coproactiva te contactará en horario hábil.">
+<!-- Página para compartir por WhatsApp: no se indexa ni se lista en el sitemap. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://www.coproactiva.cl/formulario/">
+<!-- WhatsApp arma la vista previa del link con estas etiquetas. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Coproactiva">
+<meta property="og:url" content="https://www.coproactiva.cl/formulario/">
+<meta property="og:title" content="Cuéntanos sobre tu comunidad | Coproactiva">
+<meta property="og:description" content="Completa este formulario y una persona de Coproactiva te contactará en horario hábil.">
+<meta property="og:image" content="https://www.coproactiva.cl/assets/og-coproactiva-20260805.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" sizes="any" href="../assets/favicon.ico">
+<link rel="icon" type="image/png" href="../assets/favicon-512.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link as="font" crossorigin="" href="../assets/fonts/montserrat-latin-wght-normal.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="" href="../assets/fonts/source-sans-3-latin-wght-normal.woff2" rel="preload" type="font/woff2">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<style>
+@font-face{font-family:"Montserrat";src:url("../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");font-style:normal;font-weight:200 900;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --naranja:#d5863b;
+  --naranja-fuerte:#a65d22;   /* texto blanco sobre este color cumple contraste AA */
+  --texto:#2f2f2f;
+  --tenue:#645f58;
+  --fondo:#f7f3ec;
+  --tarjeta:#fff;
+  --campo:#fffaf5;
+  --borde:rgba(213,134,59,.32);
+  --titulos:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --cuerpo:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font:400 17px/1.55 var(--cuerpo);color:var(--texto);background:var(--fondo)}
+
+.cab{padding:max(22px,env(safe-area-inset-top)) 20px 8px;text-align:center}
+.cab img{display:inline-block;height:38px;width:auto;max-width:230px}
+
+main{flex:1;padding:12px 16px 32px}
+.tarjeta{max-width:520px;margin:0 auto;padding:26px 22px 24px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;box-shadow:0 18px 48px rgba(213,134,59,.12)}
+
+.eyebrow{margin:0 0 6px;font:700 12px/1.3 var(--titulos);letter-spacing:.14em;text-transform:uppercase;color:var(--naranja-fuerte)}
+h1{margin:0 0 8px;font:800 26px/1.15 var(--titulos);letter-spacing:-.3px}
+.sub{margin:0 0 22px;font-size:16px;color:var(--tenue)}
+
+.fg{margin-bottom:15px}
+label{display:block;margin-bottom:5px;font:700 13px/1.3 var(--titulos);color:#4b463f}
+.opcional{font-weight:500;color:var(--tenue)}
+input,select,textarea{display:block;width:100%;padding:12px 14px;font:400 16px/1.4 var(--cuerpo);color:var(--texto);background:var(--campo);border:1.5px solid var(--borde);border-radius:10px;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:#80705f}
+select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%23a65d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea{min-height:104px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(213,134,59,.22)}
+
+.privacidad{display:flex;gap:10px;align-items:flex-start;margin:18px 0 20px;font:400 14.5px/1.5 var(--cuerpo);color:var(--tenue);cursor:pointer}
+.privacidad input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--naranja-fuerte);-webkit-appearance:auto;appearance:auto}
+.privacidad a{color:var(--naranja-fuerte);text-decoration:underline;text-underline-offset:2px}
+
+.boton{display:block;width:100%;padding:16px 20px;border:0;border-radius:99px;font:700 15px/1 var(--titulos);letter-spacing:.02em;color:#fff;background:linear-gradient(180deg,#bd7230,var(--naranja-fuerte));cursor:pointer;transition:filter .15s}
+.boton:hover{filter:brightness(.93)}
+.boton:focus-visible{outline:3px solid rgba(213,134,59,.5);outline-offset:3px}
+.boton:disabled{opacity:.65;cursor:wait}
+
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:600;line-height:1.45}
+.msg.error{background:#fff1f1;border:1px solid #f0b5b5;color:#9f3232}
+.msg.ok{background:#eef6ee;border:1px solid #bfd8c2;color:#2f6b3a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.gracias{text-align:center;padding:10px 0 6px}
+.gracias:focus{outline:none}
+.gracias svg{display:block;margin:0 auto 14px}
+.gracias h1{margin-bottom:10px}
+.gracias p{margin:0;color:var(--tenue)}
+
+.sinjs{margin:0;padding:12px 14px;border-radius:10px;background:#fff7ec;border:1px solid var(--borde);font-size:15px}
+.sinjs a{color:var(--naranja-fuerte)}
+
+footer{padding:4px 20px max(24px,env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--tenue)}
+footer a{color:inherit}
+
+@media(min-width:600px){
+  main{padding-top:20px}
+  .tarjeta{padding:34px 36px 30px}
+  h1{font-size:30px}
+}
+
+html[data-theme="dark"] body{background:#121212;color:#f1eee9}
+html[data-theme="dark"] .tarjeta{background:#1f1f1f;border-color:rgba(213,134,59,.28);box-shadow:0 18px 48px rgba(0,0,0,.4)}
+html[data-theme="dark"] label{color:#e0d9ce}
+html[data-theme="dark"] .opcional,html[data-theme="dark"] .sub,html[data-theme="dark"] .privacidad,html[data-theme="dark"] .gracias p,html[data-theme="dark"] footer{color:#b9b2a7}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#151515;color:#f1eee9;border-color:rgba(213,134,59,.34)}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .privacidad a{color:#f0b879}
+html[data-theme="dark"] .msg.error{background:#3a1d1d;border-color:#7a3a3a;color:#ffb4b4}
+html[data-theme="dark"] .msg.ok{background:#1e2f21;border-color:#3d6a45;color:#a9dfb2}
+html[data-theme="dark"] .sinjs{background:#2a2118;color:#f1eee9}
+</style>
+</head>
+<body>
+
+<header class="cab">
+  <img src="../assets/coproactiva-imagologo-horizontal-naranja.svg" width="360" height="78" alt="Coproactiva">
+</header>
+
+<main>
+  <div class="tarjeta">
+
+    <div id="vista-form">
+      <p class="eyebrow">Solicitud de contacto</p>
+      <h1>Cuéntanos sobre tu comunidad</h1>
+      <p class="sub">Completa estos datos y una persona de Coproactiva te contactará en horario hábil. Toma menos de 2 minutos.</p>
+
+      <noscript><p class="sinjs">Para enviar el formulario necesitas activar JavaScript en tu navegador. También puedes escribirnos a <a href="mailto:contacto@coproactiva.cl">contacto@coproactiva.cl</a>.</p></noscript>
+
+      <form id="conForm" data-lead-form data-form-id="formulario_whatsapp" novalidate>
+        <div class="fg"><label for="f-nom">Nombre *</label><input id="f-nom" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre"></div>
+        <div class="fg"><label for="f-tel">Teléfono *</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+56 9 1234 5678"></div>
+        <div class="fg"><label for="f-mail">Correo electrónico *</label><input id="f-mail" name="email" type="email" autocomplete="email" required placeholder="tu@correo.cl"></div>
+        <div class="fg"><label for="f-condo">Condominio o dirección *</label><input id="f-condo" name="condominio" type="text" autocomplete="organization" required placeholder="Nombre o dirección de la comunidad"></div>
+        <div class="fg"><label for="f-svc">Necesidad principal</label><select id="f-svc" name="servicio"><option value="No sé, quiero orientación">No sé, quiero orientación</option><option>Administración de comunidades</option><option>Auditoría y asesoría</option><option>Primera administración</option></select></div>
+        <div class="fg"><label for="f-msg">¿Qué necesita ordenar la comunidad? <span class="opcional">(opcional)</span></label><textarea id="f-msg" name="mensaje" placeholder="Describe brevemente la situación actual"></textarea></div>
+        <!-- Honeypot anti-spam: invisible para personas, los bots lo rellenan. -->
+        <div class="hp" aria-hidden="true"><label for="hp-website">Sitio web</label><input id="hp-website" name="website" type="text" autocomplete="off" tabindex="-1"></div>
+        <label class="privacidad" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" required><span>He leído la <a href="../politica-de-privacidad/index.html" rel="noopener" target="_blank">Política de Privacidad</a> y autorizo el uso de mis datos para responder esta solicitud.</span></label>
+        <button class="boton" type="submit">Enviar solicitud</button>
+        <div class="msg ok" id="fOk" data-form-success aria-live="polite"></div>
+        <div class="msg error" id="fErr" data-form-error aria-live="assertive"></div>
+      </form>
+    </div>
+
+    <div class="gracias" id="vista-gracias" tabindex="-1" hidden>
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#eef6ee" stroke="#bfd8c2" stroke-width="2"/><path d="m17 29 8 8 14-17" stroke="#2f6b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>¡Gracias! Recibimos tu solicitud</h1>
+      <p>Una persona de Coproactiva te contactará en horario hábil.<br>Ya puedes cerrar esta página.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>© 2026 Coproactiva Administración SpA · <a href="https://www.coproactiva.cl/">coproactiva.cl</a></footer>
+
+<script>
+(function () {
+  // Esta página se comparte por WhatsApp: si el link no trae origen, se marca
+  // así para que el Pipeline lo muestre ("web_coproactiva_cl:whatsapp").
+  // Para otra campaña, el link puede traer ?utm_campaign=...; si trae su propio
+  // utm_source (por ejemplo "correo"), se respeta.
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (!p.get('utm_source')) {
+      p.set('utm_source', 'whatsapp');
+      if (!p.get('utm_medium')) p.set('utm_medium', 'mensaje');
+      window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash);
+    }
+  } catch (e) { /* sin origen explícito: el formulario igual se envía */ }
+
+  // Sin conexión, fetch falla con un texto técnico del navegador ("Failed to
+  // fetch") y lead-form.js lo muestra tal cual. Acá se cambia por un aviso
+  // claro; los errores del servidor (4xx y 5xx) no pasan por esto.
+  var fetchOriginal = window.fetch;
+  window.fetch = function () {
+    return fetchOriginal.apply(this, arguments).catch(function () {
+      throw new Error('No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.');
+    });
+  };
+
+  // assets/lead-form.js llama a esta función cuando el Pipeline confirmó el
+  // envío; acá reemplaza el formulario por el agradecimiento.
+  window.coproactivaTrackLead = function () {
+    document.getElementById('vista-form').hidden = true;
+    var gracias = document.getElementById('vista-gracias');
+    gracias.hidden = false;
+    window.scrollTo(0, 0);
+    gracias.focus();
+  };
+})();
+</script>
+<script defer src="../assets/lead-form.js?v=20261023-crm"></script>
+</body>
+</html>

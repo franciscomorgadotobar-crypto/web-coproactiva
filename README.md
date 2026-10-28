@@ -47,3 +47,29 @@ apagada.
 - Un enlace nuevo a la sección debe llevar `data-seccion="propiedades"`, y una
   página nueva, el estilo y el script en línea de `<head>` y los dos scripts
   del final. Si cambian las reglas del menú, se cambian en todas las páginas.
+
+## Formulario para compartir por WhatsApp (`/formulario/`)
+
+Una página con solo el formulario de contacto (sin menú, sin botón flotante),
+pensada para mandar el link por WhatsApp: `https://www.coproactiva.cl/formulario/`.
+Al pegar el link en un chat, WhatsApp arma la vista previa con las etiquetas
+`og:*` del `<head>`.
+
+| Archivo | Qué hace |
+|---|---|
+| `formulario/index.html` | La página: estilos y scripts en línea; usa `assets/lead-form.js` |
+| `_headers` | `/formulario/*` se revalida siempre y lleva `X-Robots-Tag: noindex` |
+
+- **Va al mismo lugar que los otros formularios.** `assets/lead-form.js` envía a
+  la función `contacto-web-crm` de Supabase, que crea el prospecto en el
+  Pipeline de Gestión diaria y manda los correos. Se reconoce porque el
+  prospecto queda con `Formulario: formulario_whatsapp` en las observaciones y
+  la fuente `web_coproactiva_cl:whatsapp`.
+- **Origen.** Si el link no trae `utm_source`, la página lo marca como
+  `whatsapp` (y `utm_medium=mensaje`). Para distinguir una campaña, se agrega
+  al link: `/formulario/?utm_campaign=primera_visita`. Si trae su propio
+  `utm_source` (por ejemplo `?utm_source=correo`), se respeta.
+- **No se indexa** (`noindex` y fuera del sitemap) ni carga Google Analytics ni
+  el aviso de cookies: las visitas no se miden, cada envío queda en el Pipeline.
+- Los campos son los del formulario de `diagnostico-condominio/`. Si cambian los
+  nombres que espera `contacto-web-crm`, hay que cambiarlos también acá.
