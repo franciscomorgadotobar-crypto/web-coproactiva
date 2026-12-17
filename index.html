@@ -761,7 +761,27 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <style id="menu-secciones">html:not(.seccion-propiedades) [data-seccion="propiedades"]{display:none!important}.nav-links a,.page-links a{white-space:nowrap}@media(min-width:961px){.nav-in>.nav-links{width:max-content}}@media(min-width:901px){.page-nav-inner>.page-links{width:max-content}}@media(min-width:901px) and (max-width:1180px){.nav-in>.nav-links,.page-nav-inner>.page-links{gap:18px}}@media(min-width:901px) and (max-width:1000px){.nav-in>.nav-links,.page-nav-inner>.page-links{gap:10px}.nav-in>.nav-links a,.page-nav-inner>.page-links a{font-size:12px}}</style>
 <script>try{var s=JSON.parse(localStorage.getItem('coproactiva_secciones_v1')||'null');if(s&&s.secciones&&s.secciones.propiedades)document.documentElement.classList.add('seccion-propiedades');}catch(e){}</script>
-</head>
+<style>
+/* Opciones y ayudas del formulario de contacto */
+.lw-relation{border:0;padding:0;margin:0 0 16px;min-width:0}
+.lw-relation legend{font-size:12px;font-weight:700;color:var(--ce);margin-bottom:8px}
+.lw-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.lw-option{position:relative;flex:1 1 auto;cursor:pointer}
+.lw-option input{position:absolute;width:1px;height:1px;opacity:0}
+.lw-option span{display:block;padding:11px 13px;border:1.5px solid rgba(213,134,59,.3);border-radius:12px;background:#fffaf5;color:var(--cf);font-size:13px;font-weight:600;text-align:center}
+.lw-option input:checked+span{border-color:var(--ca-action);background:var(--ca-soft);box-shadow:inset 0 0 0 1px var(--ca-action)}
+.lw-option input:focus-visible+span{outline:3px solid var(--ca);outline-offset:3px}
+.lw-hint{display:block;font-size:12px;color:var(--ce);line-height:1.6;margin:6px 0 12px}
+.lw-hint:empty{display:none}
+.lw-comment{margin:8px 0 18px}
+.lw-comment summary{cursor:pointer;color:var(--ca-dark);font-size:13px;font-weight:700;padding:8px 0}
+.lw-comment[open] summary{margin-bottom:6px}
+#lwNewRequest{margin-top:16px;width:100%}
+#lwPanels[hidden],#lwNewRequest[hidden],#lwCargoGroup[hidden],#lwRelationOtherGroup[hidden],#lwObsContactoGroup[hidden]{display:none!important}
+html[data-theme="dark"] .lw-option span{background:#151515;color:#f7f3ed}
+html[data-theme="dark"] .lw-option input:checked+span{background:rgba(213,134,59,.18);border-color:var(--ca)}
+html[data-theme="dark"] .lw-comment summary{color:#f0b879}
+</style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe title="Google Tag Manager" height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-MB2RCFR5" style="display:none;visibility:hidden" width="0"></iframe></noscript>
@@ -1090,8 +1110,8 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <h4 class="lw-q" id="lwDetalleTitulo">Cuéntanos sobre la comunidad</h4>
 <div class="fg"><label for="f-condo" id="lwCondoLabel">Nombre de la comunidad</label><input autocomplete="organization" id="f-condo" name="condominio" placeholder="Nombre del condominio o edificio" required="" type="text"/></div>
 <div class="fg"><label for="f-dir">Dirección</label><input autocomplete="street-address" id="f-dir" placeholder="Dirección de la comunidad" required="" type="text"/></div>
-<div class="fg"><label for="f-uni">Cantidad de unidades</label><input id="f-uni" inputmode="numeric" min="1" placeholder="Ej: 80" required="" step="1" type="number"/></div>
-<div class="fg"><label for="f-obs-detalle">Observación</label><textarea id="f-obs-detalle" placeholder="Algún comentario adicional (opcional)" rows="2"></textarea></div>
+<div class="fg"><label for="f-uni">Cantidad de unidades</label><input aria-describedby="lwUnitsHint" id="f-uni" inputmode="numeric" min="1" placeholder="Ej: 80" required="" step="1" type="number"/><small class="lw-hint" id="lwUnitsHint">Puede ser aproximado.</small></div>
+<details class="lw-comment"><summary>Agregar un comentario (opcional)</summary><div class="fg"><label for="f-obs-detalle">Comentario</label><textarea id="f-obs-detalle" placeholder="Cuéntanos algo más si lo necesitas" rows="2"></textarea></div></details><p class="lw-hint" id="lwDetalleHint" role="status"></p>
 <button class="btn btn-p lw-next" disabled="" id="lwContinuar" type="button">Continuar</button>
 <button aria-label="Volver al paso anterior" class="btn btn-o lw-back" id="lwBackDetalle" type="button">Volver</button>
 </div>
@@ -1099,15 +1119,15 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <div class="lw-step" data-step="contacto" hidden="" id="lwStepContacto">
 <h4 class="lw-q">¿Con quién conversaremos?</h4>
 <div class="fg"><label for="f-nom">Nombre</label><input autocomplete="name" id="f-nom" name="nombre" placeholder="Tu nombre" required="" type="text"/></div>
-<div class="fg" id="lwCargoGroup"><label for="f-cargo">Cargo o relación con la comunidad</label><input autocomplete="off" id="f-cargo" placeholder="Ej: presidente del comité" type="text"/></div>
+<fieldset class="lw-relation" id="lwCargoGroup"><legend>Relación con la comunidad</legend><div class="lw-options" id="lwRelationOptions"></div><div class="fg" hidden id="lwRelationOtherGroup"><label for="f-cargo-otro">¿Cuál? (opcional)</label><input autocomplete="off" id="f-cargo-otro" maxlength="120" placeholder="Puedes indicar tu relación" type="text"/></div><input id="f-cargo" type="hidden"/></fieldset>
 <div class="fg"><label for="f-tel">Teléfono</label><input autocomplete="tel" id="f-tel" inputmode="tel" name="telefono" placeholder="+56 9 XXXX XXXX" required="" type="tel"/></div>
 <div class="fg"><label for="f-mail">Correo electrónico</label><input autocomplete="email" id="f-mail" name="email" placeholder="tu@correo.cl" required="" type="email"/></div>
-<div class="fg" id="lwObsContactoGroup"><label for="f-obs-contacto">Observación</label><textarea id="f-obs-contacto" placeholder="Algún comentario adicional (opcional)" rows="2"></textarea></div>
+<details class="lw-comment" id="lwObsContactoGroup"><summary>Agregar un comentario (opcional)</summary><div class="fg"><label for="f-obs-contacto">Comentario</label><textarea id="f-obs-contacto" placeholder="Cuéntanos algo más si lo necesitas" rows="2"></textarea></div></details>
 <label class="privacy-check" for="f-privacy">
 <input id="f-privacy" name="privacy" required="" type="checkbox"/>
 <span>He leído la <a href="politica-de-privacidad/index.html" rel="noopener" target="_blank">Política de Privacidad</a> y autorizo el uso de mis datos para responder esta solicitud.</span>
 </label>
-<button class="btn btn-p lw-submit" disabled="" id="fSubmit" type="submit">Enviar solicitud</button>
+<p class="lw-hint" id="lwContactoHint" role="status"></p><button class="btn btn-p lw-submit" disabled="" id="fSubmit" type="submit">Enviar solicitud</button>
 <button aria-label="Volver al paso anterior" class="btn btn-o lw-back" id="lwBackContacto" type="button">Volver</button>
 </div>
 
@@ -1117,7 +1137,7 @@ html[data-theme="dark"] .blog-arrow:disabled{background:#1f1f1f;color:#777}
 <!-- Honeypot anti-spam: invisible para humanos, los bots lo rellenan -->
 <input aria-hidden="true" autocomplete="off" id="hp-website" name="website" style="display:none;position:absolute;left:-9999px;width:1px;height:1px" tabindex="-1" type="text"/>
 <div aria-live="polite" class="f-ok" data-form-success id="fOk">Recibimos tu mensaje. Una persona de Coproactiva te contactará en horario hábil.</div>
-<div aria-live="assertive" class="f-error" data-form-error id="fErr">No pudimos enviar el mensaje. Intenta nuevamente o escríbenos por WhatsApp.</div>
+<div aria-live="assertive" class="f-error" data-form-error id="fErr">No pudimos enviar el mensaje. Intenta nuevamente o escríbenos por WhatsApp.</div><button class="btn btn-o" hidden id="lwNewRequest" type="button">Hacer otra consulta</button>
 </form>
 </div>
 </div>
@@ -1256,261 +1276,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const bm=document.g
 </script>
 <script defer="" src="assets/site-common.20260831.js"></script>
 
-<script defer="" src="assets/lead-form.js?v=20261023-crm"></script>
-<script>
-// Formulario progresivo del Home: solo cambia presentación/recorrido.
-// No toca lead-form.js: sigue usando los mismos name= que espera el CRM
-// (nombre, telefono, email, condominio, servicio, mensaje, website, privacy).
-document.addEventListener('DOMContentLoaded', function () {
-  var form = document.getElementById('conForm');
-  if (!form) return;
-
-  var FLOWS = {
-    a: { label:'Cambio de administración', servicioCRM:'Administración de comunidades', condoLabel:'Nombre de la comunidad', condoPlaceholder:'Nombre del condominio o edificio', detalleTitulo:'Cuéntanos sobre la comunidad', totalSteps:3, showDetalle:true, showCargo:true },
-    b: { label:'Auditoría', servicioCRM:'Auditoría y asesoría', totalSteps:2, showDetalle:false, showCargo:false },
-    c: { label:'Primera administración', servicioCRM:'Primera administración', condoLabel:'Nombre del proyecto o futura comunidad', condoPlaceholder:'Ej: Edificio Vista Andina', detalleTitulo:'Cuéntanos sobre el proyecto', totalSteps:3, showDetalle:true, showCargo:true }
-  };
-  var CONDOMINIO_NO_APLICA = 'No aplica (Auditoría)';
-
-  var stepEls = {
-    service: document.getElementById('lwStepService'),
-    detalle: document.getElementById('lwStepDetalle'),
-    contacto: document.getElementById('lwStepContacto')
-  };
-  var panels = document.getElementById('lwPanels');
-  var bar = document.getElementById('lwBar');
-  var stepLabel = document.getElementById('lwStepLabel');
-
-  var fSvc = document.getElementById('f-svc');
-  var fCondo = document.getElementById('f-condo');
-  var fDir = document.getElementById('f-dir');
-  var fUni = document.getElementById('f-uni');
-  var fMsg = document.getElementById('f-msg');
-  var fNom = document.getElementById('f-nom');
-  var fCargo = document.getElementById('f-cargo');
-  var fCargoGroup = document.getElementById('lwCargoGroup');
-  var fTel = document.getElementById('f-tel');
-  var fMail = document.getElementById('f-mail');
-  var fPrivacy = document.getElementById('f-privacy');
-  var fObsDetalle = document.getElementById('f-obs-detalle');
-  var fObsContacto = document.getElementById('f-obs-contacto');
-  var obsContactoGroup = document.getElementById('lwObsContactoGroup');
-  var condoLabelEl = document.getElementById('lwCondoLabel');
-  var detalleTituloEl = document.getElementById('lwDetalleTitulo');
-  var continuarBtn = document.getElementById('lwContinuar');
-  var submitBtn = document.getElementById('fSubmit');
-
-  var currentFlow = null;
-  var currentStep = 'service';
-
-  function emailValido(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
-  function telefonoValido(v){
-    var n = v.replace(/[\s\-()]/g,'');
-    if (n.indexOf('+56')===0) n = n.slice(3);
-    else if (n.indexOf('56')===0 && n.length>=11) n = n.slice(2);
-    if (!/^\d{9}$/.test(n)) return false;
-    var p = parseInt(n[0],10);
-    return p===2 || (p>=3 && p<=7) || p===9;
-  }
-
-  function composeMensaje(){
-    if (!currentFlow){ fMsg.value=''; return; }
-    var lineas = [];
-    if (FLOWS[currentFlow].showDetalle){
-      if (fDir.value.trim()) lineas.push('Dirección: '+fDir.value.trim());
-      if (fUni.value.trim()) lineas.push('Cantidad de unidades: '+fUni.value.trim());
-      if (fCargo.value.trim()) lineas.push('Cargo o relación con la comunidad: '+fCargo.value.trim());
-      if (fObsDetalle.value.trim()) lineas.push('Observación: '+fObsDetalle.value.trim());
-    } else {
-      if (fObsContacto.value.trim()) lineas.push('Observación: '+fObsContacto.value.trim());
-    }
-    fMsg.value = lineas.join('\n');
-  }
-
-  function updateProgress(){
-    if (!currentFlow){ bar.style.width='0%'; stepLabel.textContent='Paso 1 de 3'; return; }
-    var total = FLOWS[currentFlow].totalSteps, n;
-    if (currentStep==='service') n=1;
-    else if (currentStep==='detalle') n=2;
-    else n=total;
-    bar.style.width = Math.round((n/total)*100)+'%';
-    stepLabel.textContent = 'Paso '+n+' de '+total;
-  }
-
-  // Alto fijo del paso 2, definido por el paso 2 de "Cambio de administración"
-  // (paso de datos de la comunidad, con el campo Observación incluido).
-  var STEP2_HEIGHT = 493;
-
-  function stepNumber(stepKey, flowKey){
-    if (stepKey==='service') return 1;
-    if (stepKey==='detalle') return 2;
-    return flowKey ? FLOWS[flowKey].totalSteps : 3;
-  }
-
-  function animateHeightTo(showFn, finalMinHeight){
-    var startH = panels.offsetHeight;
-    panels.style.minHeight = startH+'px';
-    showFn();
-    var endH = Math.max(panels.scrollHeight, finalMinHeight || 0);
-    requestAnimationFrame(function(){
-      panels.style.transition = 'min-height .22s ease';
-      panels.style.minHeight = endH+'px';
-    });
-    window.setTimeout(function(){
-      panels.style.transition = '';
-      panels.style.minHeight = finalMinHeight ? finalMinHeight+'px' : '';
-    }, 260);
-  }
-
-  function goTo(stepKey){
-    var isStepTwo = stepNumber(stepKey, currentFlow) === 2;
-    animateHeightTo(function(){
-      Object.keys(stepEls).forEach(function(k){ stepEls[k].hidden = (k!==stepKey); });
-    }, isStepTwo ? STEP2_HEIGHT : 0);
-    currentStep = stepKey;
-    updateProgress();
-    var heading = stepEls[stepKey].querySelector('.lw-q');
-    if (heading){ heading.setAttribute('tabindex','-1'); heading.focus(); }
-  }
-
-  function validateDetalle(){
-    var ok = !!(fCondo.value.trim() && fDir.value.trim() && /^[1-9]\d*$/.test(fUni.value.trim()));
-    continuarBtn.disabled = !ok;
-    return ok;
-  }
-
-  function validateContacto(){
-    var cargoOk = !currentFlow || !FLOWS[currentFlow].showCargo || !!fCargo.value.trim();
-    var ok = !!(fNom.value.trim() && telefonoValido(fTel.value) && emailValido(fMail.value) && fPrivacy.checked && cargoOk);
-    submitBtn.disabled = !ok;
-    return ok;
-  }
-
-  function selectFlow(flowKey, cardEl){
-    var changed = currentFlow !== flowKey;
-    currentFlow = flowKey;
-    var cfg = FLOWS[flowKey];
-
-    document.querySelectorAll('.lw-card').forEach(function(c){
-      c.classList.toggle('is-selected', c===cardEl);
-      c.setAttribute('aria-pressed', c===cardEl ? 'true':'false');
-    });
-
-    fSvc.value = cfg.servicioCRM;
-    fCargoGroup.hidden = !cfg.showCargo;
-    fCargo.required = !!cfg.showCargo;
-    obsContactoGroup.hidden = !!cfg.showDetalle;
-
-    if (changed){ fCondo.value=''; fDir.value=''; fUni.value=''; fCargo.value=''; fObsDetalle.value=''; fObsContacto.value=''; }
-
-    if (cfg.showDetalle){
-      condoLabelEl.textContent = cfg.condoLabel;
-      fCondo.placeholder = cfg.condoPlaceholder;
-      detalleTituloEl.textContent = cfg.detalleTitulo;
-    } else {
-      fCondo.value = CONDOMINIO_NO_APLICA;
-    }
-
-    composeMensaje();
-    validateDetalle();
-    validateContacto();
-
-    window.setTimeout(function(){
-      goTo(cfg.showDetalle ? 'detalle' : 'contacto');
-    }, 420);
-  }
-
-  document.querySelectorAll('.lw-card').forEach(function(card){
-    card.addEventListener('click', function(){ selectFlow(card.dataset.flow, card); });
-  });
-
-  fUni.addEventListener('input', function(){
-    fUni.value = fUni.value.replace(/[^\d]/g,'');
-    composeMensaje();
-    validateDetalle();
-  });
-  [fCondo, fDir].forEach(function(el){
-    el.addEventListener('input', function(){ composeMensaje(); validateDetalle(); });
-  });
-  fObsDetalle.addEventListener('input', composeMensaje);
-  fObsContacto.addEventListener('input', composeMensaje);
-  fCargo.addEventListener('input', function(){ composeMensaje(); validateContacto(); });
-  [fNom, fTel, fMail].forEach(function(el){ el.addEventListener('input', validateContacto); });
-  fPrivacy.addEventListener('change', validateContacto);
-
-  continuarBtn.addEventListener('click', function(){
-    if (validateDetalle()) goTo('contacto');
-  });
-  document.getElementById('lwBackDetalle').addEventListener('click', function(){ goTo('service'); });
-  document.getElementById('lwBackContacto').addEventListener('click', function(){
-    goTo(currentFlow && FLOWS[currentFlow].showDetalle ? 'detalle' : 'service');
-  });
-
-  // Evita que Enter en un campo de un paso anterior dispare un envío prematuro
-  form.addEventListener('keydown', function(e){
-    if (e.key !== 'Enter') return;
-    if ((e.target.tagName||'').toLowerCase() !== 'input') return;
-    if (currentStep === 'detalle'){
-      e.preventDefault();
-      if (!continuarBtn.disabled) continuarBtn.click();
-    } else if (currentStep === 'service'){
-      e.preventDefault();
-    }
-  });
-
-  updateProgress();
-
-  // En móvil, oculta el WhatsApp flotante mientras la tarjeta del formulario está a la vista,
-  // porque se superpone con la última tarjeta de servicio y con campos del formulario.
-  // No cambia el botón en el resto del sitio ni en escritorio.
-  var waFab = document.querySelector('.wa-fab');
-  if (waFab && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var esMovil = window.innerWidth <= 900;
-        waFab.classList.toggle('lw-hide', esMovil && entry.isIntersecting);
-      });
-    }, { threshold: 0.01 });
-    io.observe(document.querySelector('#contacto .con-form'));
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) waFab.classList.remove('lw-hide');
-    });
-  }
-
-  // Personaliza el mensaje de éxito. No reemplaza la función de tracking:
-  // la envuelve, así el evento de analítica sigue disparándose igual que hoy.
-  var originalTrackLead = window.coproactivaTrackLead;
-  window.coproactivaTrackLead = function (details) {
-    if (typeof originalTrackLead === 'function') originalTrackLead(details);
-    var ok = document.getElementById('fOk');
-    if (ok) {
-      var nombre = (fNom.value || '').trim().split(' ')[0];
-      var label = currentFlow ? FLOWS[currentFlow].label : 'tu solicitud';
-      ok.textContent = (nombre ? 'Gracias, '+nombre+'. ' : 'Gracias. ') +
-        'Recibimos tu solicitud sobre '+label+' y nos comunicaremos contigo para continuar la conversación.';
-    }
-  };
-
-  // Unifica el texto que se ve cuando el envío falla (el manejo de errores en sí no cambia:
-  // sigue disparándose exactamente igual, solo se reemplaza el texto mostrado).
-  var fErr = document.getElementById('fErr');
-  if (fErr) {
-    var NUEVO_ERROR = 'No pudimos enviar tu solicitud. Inténtalo nuevamente o comunícate con nosotros por WhatsApp.';
-    var ajustandoError = false;
-    new MutationObserver(function(){
-      if (ajustandoError) return;
-      var actual = fErr.textContent.trim();
-      if (actual && actual !== NUEVO_ERROR) {
-        ajustandoError = true;
-        fErr.textContent = NUEVO_ERROR;
-        ajustandoError = false;
-      }
-    }).observe(fErr, { childList:true, characterData:true, subtree:true });
-  }
-});
-</script>
+<script defer="" src="assets/lead-form.js?v=20261217-form"></script>
+<script defer src="assets/home-lead-wizard.20261217.js"></script>
 <script defer src="propiedades/config.js"></script>
 <script defer src="assets/secciones.20260930.js"></script>
 </body>
 </html>
+
 

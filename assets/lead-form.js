@@ -41,8 +41,10 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('form[data-lead-form]').forEach(function (form) {
+      let sending = false;
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
+        if (sending || form.dataset.leadComplete === 'true') return;
 
         const nombre = value(form, 'nombre');
         const telefono = value(form, 'telefono');
@@ -96,6 +98,8 @@
           utm_campaign: params.get('utm_campaign') || ''
         };
 
+        sending = true;
+        form.dataset.leadSending = 'true';
         if (submit) {
           submit.disabled = true;
           submit.dataset.originalText = submit.textContent;
@@ -117,14 +121,19 @@
           }
 
           showMessage(form, 'Recibimos tu mensaje. Una persona de Coproactiva te contactará en horario hábil.', false);
-          if (typeof window.coproactivaTrackLead === 'function') {
-            window.coproactivaTrackLead({
-              form_id: form.dataset.formId || form.id || 'contact_form',
-              lead_method: 'form',
-              service_interest: servicio || 'sin_especificar'
-            });
+          try {
+            if (typeof window.coproactivaTrackLead === 'function') {
+              window.coproactivaTrackLead({
+                form_id: form.dataset.formId || form.id || 'contact_form',
+                lead_method: 'form',
+                service_interest: servicio || 'sin_especificar'
+              });
+            }
+          } catch (trackingError) {
+            console.warn('No se pudo registrar la medición del contacto.', trackingError);
           }
           form.reset();
+          form.dispatchEvent(new CustomEvent('coproactiva:lead-success', { detail: { nombre: nombre, servicio: servicio } }));
         } catch (error) {
           showMessage(
             form,
@@ -132,12 +141,16 @@
             true
           );
         } finally {
+          sending = false;
+          delete form.dataset.leadSending;
           if (submit) {
-            submit.disabled = false;
+            submit.disabled = form.dataset.leadComplete === 'true';
             submit.textContent = submit.dataset.originalText || 'Enviar mensaje';
           }
+          form.dispatchEvent(new CustomEvent('coproactiva:lead-settled'));
         }
       });
     });
   });
 })();
+
